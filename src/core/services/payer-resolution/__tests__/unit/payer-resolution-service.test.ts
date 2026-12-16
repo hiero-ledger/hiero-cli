@@ -8,6 +8,9 @@ import { KeyManager } from '@/core/services/kms/kms-types.interface';
 import { PayerResolutionServiceImpl } from '@/core/services/payer-resolution/payer-resolution-service';
 import { SupportedNetwork } from '@/core/types/shared.types';
 
+const PRIVATE_KEY_HEX =
+  'abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890';
+
 describe('PayerResolutionServiceImpl', () => {
   test('resolves payer and sets it on the network service', async () => {
     const network = makeNetworkMock(SupportedNetwork.TESTNET);
@@ -30,7 +33,7 @@ describe('PayerResolutionServiceImpl', () => {
       logger,
     );
 
-    await service.resolvePayer('0.0.1234:ed25519:private:abcdef');
+    await service.resolvePayer(`0.0.1234:${PRIVATE_KEY_HEX}`);
 
     expect(keyResolver.resolveAccountCredentials).toHaveBeenCalledWith(
       expect.anything(),
@@ -63,7 +66,7 @@ describe('PayerResolutionServiceImpl', () => {
       logger,
     );
 
-    await service.resolvePayer('0.0.1:ed25519:private:abc');
+    await service.resolvePayer(`0.0.1:${PRIVATE_KEY_HEX}`);
 
     expect(keyResolver.resolveAccountCredentials).toHaveBeenCalledWith(
       expect.anything(),
