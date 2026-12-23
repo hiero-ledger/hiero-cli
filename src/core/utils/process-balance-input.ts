@@ -66,7 +66,7 @@ function parseWholeNumber(balance: string) {
 
 function parseDecimalNumber(balance: string, decimals: number): bigint {
   // Validate decimals
-  if (decimals < 0) {
+  if (!Number.isInteger(decimals) || decimals < 0) {
     throw new ValidationError(
       `Invalid decimals: ${decimals}. Must be a non-negative integer.`,
     );
